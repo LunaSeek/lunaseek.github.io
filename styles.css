@@ -1,0 +1,293 @@
+:root {
+  --ink: #27233a;
+  --muted: #706b7e;
+  --paper: #fffdf8;
+  --lavender: #dcd1f5;
+  --purple: #6f5a9e;
+  --yellow: #f6ce65;
+  --peach: #f2bda7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  overflow-x: hidden;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 12% 18%, rgba(220, 209, 245, 0.72) 0 7rem, transparent 7.05rem),
+    radial-gradient(circle at 88% 82%, rgba(246, 206, 101, 0.28) 0 9rem, transparent 9.05rem),
+    #f4f1ea;
+  font-family: "Fredoka", sans-serif;
+}
+
+.card {
+  width: min(1120px, calc(100% - 48px));
+  min-height: min(720px, calc(100vh - 48px));
+  padding: 34px 52px 48px;
+  border: 1px solid rgba(39, 35, 58, 0.08);
+  border-radius: 28px;
+  background: rgba(255, 253, 248, 0.94);
+  box-shadow: 0 24px 60px rgba(61, 51, 85, 0.1);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  color: var(--ink);
+  font-size: 26px;
+  font-weight: 600;
+  text-decoration: none;
+  letter-spacing: -1px;
+}
+
+.logo span {
+  color: var(--purple);
+}
+
+.contact-button {
+  padding: 11px 18px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: 15px;
+  text-decoration: none;
+  transition: 180ms ease;
+}
+
+.contact-button:hover {
+  color: white;
+  background: var(--ink);
+  transform: translateY(-2px);
+}
+
+.hero {
+  position: relative;
+  max-width: 760px;
+  padding: 116px 0 20px 54px;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #77af83;
+  box-shadow: 0 0 0 5px rgba(119, 175, 131, 0.12);
+}
+
+h1 {
+  margin: 0;
+  max-width: 650px;
+  font-size: clamp(64px, 8vw, 104px);
+  line-height: 0.92;
+  letter-spacing: -5px;
+}
+
+h1 span {
+  position: relative;
+  color: var(--purple);
+  white-space: nowrap;
+}
+
+h1 span::after {
+  content: "";
+  position: absolute;
+  right: 2%;
+  bottom: -8px;
+  width: 82%;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--yellow);
+  opacity: 0.68;
+  transform: rotate(-2deg);
+  z-index: -1;
+}
+
+.role {
+  margin: 22px 0 14px;
+  font-size: clamp(20px, 2.4vw, 28px);
+  font-weight: 500;
+}
+
+.role span {
+  color: var(--peach);
+  padding: 0 3px;
+}
+
+.bio {
+  max-width: 520px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+.experience {
+  position: absolute;
+  right: -235px;
+  top: 205px;
+  width: 180px;
+  height: 180px;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  border-radius: 50%;
+  background: var(--lavender);
+  transform: rotate(5deg);
+}
+
+.experience strong {
+  display: block;
+  font-size: 76px;
+  line-height: 0.8;
+  letter-spacing: -5px;
+}
+
+.experience span {
+  margin-top: 14px;
+  color: #554d68;
+  font-size: 15px;
+  line-height: 1.2;
+}
+
+.work-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 42px;
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 2px solid var(--yellow);
+  padding-bottom: 4px;
+}
+
+.work-link span {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--yellow);
+  transition: 180ms ease;
+}
+
+.work-link:hover span {
+  transform: translateX(5px);
+}
+
+.orb {
+  position: fixed;
+  z-index: -1;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.orb-one {
+  width: 24px;
+  height: 24px;
+  left: 7%;
+  bottom: 12%;
+  background: var(--peach);
+}
+
+.orb-two {
+  width: 14px;
+  height: 14px;
+  right: 8%;
+  top: 15%;
+  background: var(--lavender);
+}
+
+@media (max-width: 980px) {
+  .hero {
+    padding-left: 30px;
+  }
+
+  .experience {
+    right: -155px;
+    width: 150px;
+    height: 150px;
+  }
+
+  .experience strong {
+    font-size: 62px;
+  }
+}
+
+@media (max-width: 720px) {
+  body {
+    place-items: start center;
+  }
+
+  .card {
+    width: calc(100% - 24px);
+    min-height: calc(100vh - 24px);
+    margin: 12px 0;
+    padding: 24px 22px 38px;
+  }
+
+  .hero {
+    padding: 82px 0 20px;
+  }
+
+  h1 {
+    max-width: 360px;
+    font-size: clamp(58px, 18vw, 82px);
+    letter-spacing: -4px;
+  }
+
+  .role {
+    max-width: 300px;
+  }
+
+  .bio {
+    max-width: 390px;
+  }
+
+  .experience {
+    position: relative;
+    right: auto;
+    top: auto;
+    width: 116px;
+    height: 116px;
+    margin: 34px 0 -4px auto;
+  }
+
+  .experience strong {
+    font-size: 48px;
+  }
+
+  .experience span {
+    margin-top: 8px;
+    font-size: 12px;
+  }
+
+  .work-link {
+    margin-top: -76px;
+  }
+}
